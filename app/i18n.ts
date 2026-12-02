@@ -1,0 +1,75 @@
+export type Language = 'th' | 'en' | 'ja';
+export const locales: Record<Language, string> = { th: 'th-TH', en: 'en-US', ja: 'ja-JP' };
+export const translations: Record<string, { en: string; ja: string }> = {
+  'พื้นที่โฆษณา': { en: 'Advertisement space', ja: '広告スペース' },
+  'สนใจลงโฆษณาติดต่อ': { en: 'Advertise with us:', ja: '広告掲載のお問い合わせ：' },
+  'โหลดเรทไม่สำเร็จ ลองอีกครั้ง': { en: 'Could not load the rate. Please try again.', ja: 'レートを取得できませんでした。再試行してください。' },
+  'ภาษา': { en: 'Language', ja: '言語' },
+  'Japung Travel หน้าหลัก': { en: 'Japung Travel home', ja: 'Japung Travel ホーム' },
+  'แปลงสกุลเงิน': { en: 'Currency converter', ja: '通貨換算' },
+  'เพื่อนตัวเล็ก ในทริปใหญ่ของคุณ': { en: 'Your little buddy for big adventures', ja: '大きな旅の、小さな相棒' },
+  'YOUR LITTLE JAPAN BUDDY': { en: 'YOUR LITTLE JAPAN BUDDY', ja: 'あなたの日本旅行の小さな相棒' },
+  'เที่ยวญี่ปุ่นให้สนุก': { en: 'Enjoy your Japan trip.', ja: '日本旅行を楽しもう！' },
+  'เรื่องเงินเยน': { en: 'Leave the yen', ja: '円の計算は' },
+  'ให้เราช่วย!': { en: 'to us!', ja: 'おまかせ！' },
+  'เห็นราคาเยน ก็รู้ราคาไทย': { en: 'See a price in yen, know it in baht.', ja: '円の値段を、すぐにバーツへ。' },
+  'คำนวณง่าย ช้อปสบายใจตลอดทริป': { en: 'Easy conversions for carefree shopping.', ja: 'かんたん換算で、旅先のお買い物も安心。' },
+  'ไม่ต้องล็อกอิน · เปิดแล้วใช้ได้เลย': { en: 'No sign-in · Ready when you are', ja: 'ログイン不要・すぐに使えます' },
+  'น้องข้าวปั้นเที่ยวภูเขาฟูจิ พร้อมถุงช้อปปิ้งและเสาโทริอิ': { en: 'An onigiri buddy visiting Mount Fuji with a shopping bag and a torii gate', ja: '富士山と鳥居の前で買い物を楽しむおにぎりのキャラクター' },
+  'เที่ยวให้สนุกนะ': { en: 'Have a lovely trip!', ja: 'よい旅を！' },
+  'แปลงเงินก่อนช้อป': { en: 'Convert before you shop', ja: 'お買い物の前に通貨換算' },
+  'เยนเท่าไหร่ เป็นบาทเท่าไหร่กันนะ?': { en: 'How much is that in Thai baht?', ja: 'この値段、タイバーツでいくら？' },
+  'かんたん ง่ายนิดเดียว': { en: 'かんたん So simple', ja: 'かんたんに換算' },
+  'กำลังโหลดอัตราแลกเปลี่ยน…': { en: 'Loading exchange rate…', ja: '為替レートを取得中…' },
+  'ยังไม่มีอัตราแลกเปลี่ยน': { en: 'Exchange rate unavailable', ja: '為替レートを取得できません' },
+  'อัปเดตอัตราแลกเปลี่ยน': { en: 'Refresh exchange rate', ja: '為替レートを更新' },
+  'ใช้เรทที่คุณกำหนดเอง': { en: 'Using your custom rate', ja: '設定したレートを使用中' },
+  'เรทอ้างอิงวันที่': { en: 'Reference rate dated', ja: '参考レートの日付：' },
+  'เรทอ้างอิงจาก Frankfurter': { en: 'Reference rate from Frankfurter', ja: 'Frankfurter の参考レート' },
+  'โหลดเรทไม่สำเร็จ ลองอีกครั้ง หรือกำหนดเรทเองได้เลย': { en: 'Could not load the rate. Try again or enter your own rate.', ja: 'レートを取得できませんでした。再試行するか、レートを手入力してください。' },
+  ' · แสดงเรทที่โหลดสำเร็จครั้งล่าสุด': { en: ' · Showing the last successfully loaded rate', ja: '・最後に取得できたレートを表示しています' },
+  'จำนวนเงินบาท': { en: 'Amount in baht', ja: 'タイバーツの金額' },
+  'จำนวนเงินเยน': { en: 'Amount in yen', ja: '日本円の金額' },
+  'บาทไทย': { en: 'Thai baht', ja: 'タイバーツ' },
+  'เยนญี่ปุ่น': { en: 'Japanese yen', ja: '日本円' },
+  'บาท': { en: 'baht', ja: 'バーツ' },
+  'เยน': { en: 'yen', ja: '円' },
+  'ล้างจำนวนเงิน': { en: 'Clear amount', ja: '金額をクリア' },
+  'กรุณากรอกจำนวนเงินไม่เกิน 1,000,000,000': { en: 'Enter an amount up to 1,000,000,000.', ja: '1,000,000,000 以下の金額を入力してください。' },
+  'สลับสกุลเงิน': { en: 'Swap currencies', ja: '通貨を入れ替える' },
+  'คิดเป็นเงินบาทประมาณ': { en: 'Approximately in baht', ja: 'タイバーツでの概算額' },
+  'คิดเป็นเงินเยนประมาณ': { en: 'Approximately in yen', ja: '日本円での概算額' },
+  'กรอกจำนวนเงินและเลือกเรทเพื่อเริ่มคำนวณ': { en: 'Enter an amount and choose a rate to get started.', ja: '金額とレートを入力して換算を始めましょう。' },
+  'คัดลอกผลลัพธ์': { en: 'Copy result', ja: '結果をコピー' },
+  'คัดลอกแล้ว': { en: 'Copied', ja: 'コピーしました' },
+  'คัดลอก': { en: 'Copy', ja: 'コピー' },
+  'คัดลอกไม่ได้ กรุณาเลือกข้อความผลลัพธ์เพื่อคัดลอก': { en: 'Could not copy. Select the result text to copy it manually.', ja: 'コピーできませんでした。結果のテキストを選択してコピーしてください。' },
+  'ตั้งค่าเรทที่แลกเงินจริง': { en: 'Set your own exchange rate', ja: '両替したレートを設定' },
+  'ใช้เรทที่กำหนดเอง': { en: 'Use a custom rate', ja: '手入力のレートを使う' },
+  '1 เยน เท่ากับกี่บาท?': { en: 'How many baht is 1 yen?', ja: '1 円は何バーツ？' },
+  'กรอกเรทมากกว่า 0 และไม่เกิน 100 บาทต่อเยน': { en: 'Enter a rate greater than 0 and no more than 100 baht per yen.', ja: '1 円あたり 0 より大きく 100 以下のバーツ額を入力してください。' },
+  'เรทอ้างอิงอาจต่างจากธนาคารหรือบัตร และยังไม่รวมค่าธรรมเนียม': { en: 'Reference rates may differ from bank or card rates and exclude fees.', ja: '参考レートは銀行・カードのレートと異なる場合があり、手数料は含まれません。' },
+  'เทียบราคาแบบไว ๆ': { en: 'Prices at a glance', ja: 'かんたん早見表' },
+  'เซฟไว้ในใจ เวลาเดินช้อป': { en: 'A handy guide for your shopping trips', ja: 'お買い物中にさっと確認' },
+  'แตะจำนวนเงินเพื่อคำนวณได้เลย': { en: 'Tap an amount to convert it', ja: '金額をタップして換算できます' },
+  'ช้อปเพลิน แต่อย่าลืมเช็กเรทนะ': { en: 'Happy shopping — check your rate!', ja: 'お買い物の前にレートをチェック！' },
+  'มีเรทจากร้านแลกเงินแล้ว?': { en: 'Already exchanged your money?', ja: '両替したレートがわかりますか？' },
+  'ตั้งค่าเรทเองได้ เพื่อคำนวณให้ใกล้เคียง': { en: 'Use your own rate for an estimate', ja: 'そのレートを設定すると、' },
+  'กับเงินที่จ่ายจริงมากขึ้น': { en: 'closer to what you actually pay.', ja: '実際の支払額に近い金額を計算できます。' },
+  'ให้ทุกเยนเป็นความสุขของทริป': { en: 'Make every yen a happy memory', ja: 'すべての円が、旅の思い出になりますように' },
+  'Have a lovely trip! ♡': { en: 'Have a lovely trip! ♡', ja: '素敵な旅を！♡' },
+  'Made with': { en: 'Made with', ja: '心を込めて' },
+  'for your Japan adventures': { en: 'for your Japan adventures', ja: 'あなたの日本旅行のために' },
+  'ข้อมูลอัตราแลกเปลี่ยน: Frankfurter': { en: 'Exchange rate data: Frankfurter', ja: '為替レート情報：Frankfurter' },
+  'เพื่อนเที่ยวญี่ปุ่นของคุณ': { en: 'Your Japan travel buddy', ja: 'あなたの日本旅行の相棒' },
+};
+
+export function translate(language: Language, text: string): string {
+  return language === 'th' ? text : translations[text]?.[language] ?? text;
+}
+
+export function conversionLabel(language: Language, amount: number): string {
+  if (language === 'en') return `Convert ${amount} yen to baht`;
+  if (language === 'ja') return `${amount} 円をタイバーツに換算`;
+  return `แปลง ${amount} เยนเป็นบาท`;
+}

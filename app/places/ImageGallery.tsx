@@ -1,0 +1,12 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import type { Language } from '../i18n';
+type Picture = { url: string; original: string; source: string; author: string; license: string };
+export default function ImageGallery({ name, images, language, onClose }: { name: string; images: Picture[]; language: Language; onClose: () => void }) {
+  const [index, setIndex] = useState(0); const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => { const old = document.body.style.overflow; document.body.style.overflow = 'hidden'; closeRef.current?.focus(); const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight') setIndex(i => (i + 1) % images.length); if (e.key === 'ArrowLeft') setIndex(i => (i - 1 + images.length) % images.length); }; document.addEventListener('keydown', key); return () => { document.body.style.overflow = old; document.removeEventListener('keydown', key); }; }, [images.length, onClose]);
+  const label = language === 'th' ? 'ปิดรูปภาพ' : language === 'ja' ? '画像を閉じる' : 'Close image';
+  return createPortal(<div className="gallery-overlay" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}><section className="gallery-dialog" role="dialog" aria-modal="true" aria-label={name}><div className="gallery-top"><div><strong>{name}</strong><span>{index + 1} / {images.length}</span></div><button ref={closeRef} onClick={onClose} aria-label={label}><X size={22}/></button></div><div className="gallery-photo"><button onClick={() => setIndex((index - 1 + images.length) % images.length)} aria-label={language === 'th' ? 'รูปก่อนหน้า' : language === 'ja' ? '前の写真' : 'Previous photo'}><ChevronLeft/></button><img src={images[index].url} alt={`${name} ${index + 1}`} /><button onClick={() => setIndex((index + 1) % images.length)} aria-label={language === 'th' ? 'รูปถัดไป' : language === 'ja' ? '次の写真' : 'Next photo'}><ChevronRight/></button></div><div className="gallery-credit">© {images[index].author} · {images[index].license} · <a href={images[index].source} target="_blank" rel="noreferrer">Wikimedia Commons ↗</a></div><div className="gallery-dots">{images.map((_, i) => <button key={i} aria-label={`${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)}/>)}</div></section></div>, document.body);
+}
