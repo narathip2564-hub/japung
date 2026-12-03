@@ -1,0 +1,13 @@
+alter table public.jipoon_share_posts add column if not exists status text not null default 'pending' check(status in ('pending','approved','rejected'));
+create table if not exists public.viin_admins(user_id uuid primary key references auth.users(id));
+alter table public.viin_admins enable row level security;
+revoke all on public.viin_admins from anon, authenticated;
+create or replace function public.is_viin_admin() returns boolean language sql stable security definer set search_path='' as $$ select exists(select 1 from public.viin_admins where user_id=auth.uid()) $$;
+revoke all on function public.is_viin_admin() from public;
+grant execute on function public.is_viin_admin() to anon,authenticated;
+drop policy if exists jipoon_share_posts_read on public.jipoon_share_posts;
+create policy jipoon_share_posts_read on public.jipoon_share_posts for select to anon,authenticated using(status='approved' or public.is_viin_admin());
+drop policy if exists jipoon_share_posts_create on public.jipoon_share_posts;
+create policy jipoon_share_posts_create on public.jipoon_share_posts for insert to anon,authenticated with check(status='pending');
+grant update(status) on public.jipoon_share_posts to authenticated;
+create policy viin_review on public.jipoon_share_posts for update to authenticated using(public.is_viin_admin()) with check(public.is_viin_admin());

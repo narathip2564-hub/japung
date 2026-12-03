@@ -29,6 +29,8 @@ export default function SharePage() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [composer, setComposer] = useState(false);
+  const [thanks,setThanks]=useState(false);
+  useEffect(()=>{if(!thanks)return;const timer=setTimeout(()=>setThanks(false),3000);return()=>clearTimeout(timer)},[thanks]);
   const [lightbox, setLightbox] = useState<Lightbox | null>(null);
   const [author, setAuthor] = useState('');
   const [title, setTitle] = useState('');
@@ -96,12 +98,12 @@ export default function SharePage() {
         console.error('Post failed:', response.status, errorData);
         throw new Error('post');
       }
-      setComposer(false); setAuthor(''); setTitle(''); setBody(''); setTags(''); setFiles([]);
+      setThanks(true); setComposer(false); setAuthor(''); setTitle(''); setBody(''); setTags(''); setFiles([]);
       setPage(1); await loadPosts(1);
     } catch { setFormError(t.error); }
     finally { setSubmitting(false); }
   };
-  return <main className="share-page">
+  return <main className="share-page">{thanks && createPortal(<div className="share-overlay"><section className="share-compose" role="status">ขอบคุณที่แชร์เรื่องราว รอแอดมินดำเนินการอนุมัติ</section></div>,document.body)}
     <section className="share-hero"><div><span className="share-eyebrow"><MessagesSquare size={17}/> JIPOON STORIES</span><h1>{t.title}</h1><h2>{t.subtitle}</h2><p>{t.description}</p></div><div className="share-hero-art" aria-hidden="true"><span>✿</span><div className="share-sun"/><div className="share-fuji"/><div className="share-note"><Camera size={28}/><span>JAPAN</span></div></div></section>
     <section className="share-feed" aria-label={t.posts}><div className="share-feed-heading"><div><span className="share-eyebrow">JAPAN MEMORIES</span><h2>{t.posts}</h2></div><span>{total} {language === 'th' ? 'โพสต์' : language === 'ja' ? '件' : 'posts'}</span></div>
       {loading && <div className="share-state" role="status"><span className="share-loading"/>{language === 'th' ? 'กำลังโหลดเรื่องเล่า...' : language === 'ja' ? '読み込み中...' : 'Loading stories...'}</div>}
