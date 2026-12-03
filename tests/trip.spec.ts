@@ -1,4 +1,44 @@
 import { expect, test } from '@playwright/test';
+import { formatTravelDuration } from '../app/trip/travel';
+
+test('formats travel estimates of an hour or longer', () => {
+  expect(formatTravelDuration(55, 'th')).toBe('55 นาที');
+  expect(formatTravelDuration(60, 'th')).toBe('1 ชั่วโมง');
+  expect(formatTravelDuration(125, 'th')).toBe('2 ชั่วโมง 5 นาที');
+  expect(formatTravelDuration(125, 'en')).toBe('2 hr 5 min');
+  expect(formatTravelDuration(125, 'ja')).toBe('2時間5分');
+});
+
+test('search selects an area and shows its places and hotels', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/trip');
+  await expect(page.getByRole('combobox', { name: 'ทุกย่าน' })).toHaveCount(0);
+  await page.getByRole('textbox', { name: 'ค้นหาย่านในญี่ปุ่น' }).fill('ชิบูยะ');
+  const suggestions = page.getByRole('listbox', { name: 'ค้นหาย่านในญี่ปุ่น' });
+  await expect(suggestions).toBeVisible();
+  await suggestions.getByRole('option', { name: /ย่านชิบูยะ/ }).click();
+  await expect(page.locator('.trip-library-card').first()).toBeVisible();
+  const placeAreas = await page.locator('.trip-library-card small').allTextContents();
+  expect(placeAreas.length).toBeGreaterThan(0);
+  expect(placeAreas.every(value => value.includes('ชิบูยะ'))).toBe(true);
+  await page.getByRole('button', { name: 'ที่พัก', exact: true }).click();
+  await expect(page.locator('.trip-library-card').first()).toBeVisible();
+  const hotelAreas = await page.locator('.trip-library-card small').allTextContents();
+  expect(hotelAreas.every(value => value.includes('ชิบูยะ'))).toBe(true);
+  await page.getByRole('button', { name: 'ล้างย่านที่เลือก' }).click();
+  await expect(page.getByRole('textbox', { name: 'ค้นหาย่านในญี่ปุ่น' })).toHaveValue('');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test('Namba loads all database places and its stays', async ({ page }) => {
+  await page.goto('/trip');
+  await page.getByRole('textbox', { name: 'ค้นหาย่านในญี่ปุ่น' }).fill('นัมบะ');
+  await page.getByRole('listbox').getByRole('option', { name: /ย่านนัมบะ/ }).click();
+  await expect.poll(() => page.locator('.trip-library-card').count(), { timeout: 20000 }).toBeGreaterThanOrEqual(20);
+  await expect(page.locator('.trip-library-card').filter({ hasText: 'โดทงโบริ' })).toHaveCount(1);
+  await page.getByRole('button', { name: 'ที่พัก', exact: true }).click();
+  await expect(page.locator('.trip-library-card')).toHaveCount(12);
+});
 
 test('builds a two day trip with a place and hotel and exports PNG', async ({ page }) => {
   await page.goto('/trip');

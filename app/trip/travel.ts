@@ -1,8 +1,18 @@
 import { trainRoutes } from '../places/trainRoutes';
+import type { Language } from '../i18n';
 
 export type TransportMode = 'train' | 'bus' | 'taxi';
 export type TravelChoice = { mode: TransportMode; line: string };
 export type TravelPoint = { lat: number | null; lng: number | null; area: string; station: string };
+
+export function formatTravelDuration(totalMinutes: number, language: Language): string {
+  if (totalMinutes < 60) return `${totalMinutes} ${language === 'th' ? 'นาที' : language === 'ja' ? '分' : 'min'}`;
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (language === 'ja') return `${hours}時間${minutes ? `${minutes}分` : ''}`;
+  const hourText = `${hours} ${language === 'th' ? 'ชั่วโมง' : 'hr'}`;
+  return minutes ? `${hourText} ${minutes} ${language === 'th' ? 'นาที' : 'min'}` : hourText;
+}
 
 export function straightLineKm(a: TravelPoint, b: TravelPoint): number | null {
   if (a.lat == null || a.lng == null || b.lat == null || b.lng == null) return null;
