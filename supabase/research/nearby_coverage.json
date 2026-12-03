@@ -1,0 +1,457 @@
+[
+  {
+    "area": "sapporo-sapporo",
+    "existing": 2,
+    "candidates": 54,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "aomori-aomori",
+    "existing": 2,
+    "candidates": 24,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "morioka-morioka",
+    "existing": 2,
+    "candidates": 43,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "sendai-sendai",
+    "existing": 2,
+    "candidates": 56,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "akita-akita",
+    "existing": 2,
+    "candidates": 39,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "yamagata-yamagata",
+    "existing": 2,
+    "candidates": 23,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "fukushima-fukushima",
+    "existing": 2,
+    "candidates": 42,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "mito-mito",
+    "existing": 2,
+    "candidates": 58,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "utsunomiya-utsunomiya",
+    "existing": 2,
+    "candidates": 51,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "maebashi-maebashi",
+    "existing": 2,
+    "candidates": 76,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "saitama-omiya",
+    "existing": 2,
+    "candidates": 40,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "chiba-chiba",
+    "existing": 2,
+    "candidates": 82,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-tokyo",
+    "existing": 2,
+    "candidates": 103,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "yokohama-yokohama",
+    "existing": 2,
+    "candidates": 70,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "niigata-niigata",
+    "existing": 2,
+    "candidates": 25,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "toyama-toyama",
+    "existing": 2,
+    "candidates": 36,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kanazawa-kanazawa",
+    "existing": 2,
+    "candidates": 86,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "fukui-fukui",
+    "existing": 2,
+    "candidates": 53,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "nagano-nagano",
+    "existing": 2,
+    "candidates": 55,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kofu-kofu",
+    "existing": 2,
+    "candidates": 71,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "shizuoka-shizuoka",
+    "existing": 2,
+    "candidates": 61,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "gifu-gifu",
+    "existing": 2,
+    "candidates": 60,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "nagoya-nagoya",
+    "existing": 2,
+    "candidates": 64,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tsu-tsu",
+    "existing": 2,
+    "candidates": 50,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "otsu-otsu",
+    "existing": 2,
+    "candidates": 86,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kyoto-kyoto",
+    "existing": 2,
+    "candidates": 94,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "osaka-osaka",
+    "existing": 2,
+    "candidates": 28,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kobe-sannomiya",
+    "existing": 2,
+    "candidates": 85,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "nara-nara",
+    "existing": 2,
+    "candidates": 140,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "wakayama-wakayama",
+    "existing": 2,
+    "candidates": 60,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tottori-tottori",
+    "existing": 2,
+    "candidates": 33,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "matsue-matsue",
+    "existing": 2,
+    "candidates": 37,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "okayama-okayama",
+    "existing": 2,
+    "candidates": 68,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "hiroshima-hiroshima",
+    "existing": 2,
+    "candidates": 58,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "yamaguchi-yamaguchi",
+    "existing": 2,
+    "candidates": 29,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokushima-tokushima",
+    "existing": 2,
+    "candidates": 121,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "takamatsu-takamatsu",
+    "existing": 2,
+    "candidates": 54,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "matsuyama-matsuyama",
+    "existing": 2,
+    "candidates": 67,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kochi-kochi",
+    "existing": 2,
+    "candidates": 58,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "fukuoka-hakata",
+    "existing": 2,
+    "candidates": 71,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "saga-saga",
+    "existing": 2,
+    "candidates": 58,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "nagasaki-nagasaki",
+    "existing": 2,
+    "candidates": 55,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kumamoto-kumamoto",
+    "existing": 2,
+    "candidates": 64,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "oita-oita",
+    "existing": 2,
+    "candidates": 36,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "miyazaki-miyazaki",
+    "existing": 2,
+    "candidates": 18,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kagoshima-kagoshima-chuo",
+    "existing": 2,
+    "candidates": 54,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "naha-kencho-mae",
+    "existing": 2,
+    "candidates": 56,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-shibuya",
+    "existing": 2,
+    "candidates": 42,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-shinjuku",
+    "existing": 2,
+    "candidates": 51,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-asakusa",
+    "existing": 2,
+    "candidates": 224,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-ueno",
+    "existing": 2,
+    "candidates": 157,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-ginza",
+    "existing": 2,
+    "candidates": 109,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-akihabara",
+    "existing": 2,
+    "candidates": 143,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-ikebukuro",
+    "existing": 2,
+    "candidates": 105,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "tokyo-harajuku",
+    "existing": 2,
+    "candidates": 21,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "osaka-namba",
+    "existing": 2,
+    "candidates": 38,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "osaka-umeda",
+    "existing": 2,
+    "candidates": 25,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "osaka-shinsaibashi",
+    "existing": 2,
+    "candidates": 63,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "osaka-tennoji",
+    "existing": 2,
+    "candidates": 35,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kyoto-gion-shijo",
+    "existing": 2,
+    "candidates": 86,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kyoto-saga-arashiyama",
+    "existing": 2,
+    "candidates": 53,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "kyoto-fushimi-inari",
+    "existing": 2,
+    "candidates": 71,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "fukuoka-tenjin",
+    "existing": 2,
+    "candidates": 92,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "sapporo-susukino",
+    "existing": 2,
+    "candidates": 62,
+    "added": 18,
+    "total": 20
+  },
+  {
+    "area": "yokohama-motomachi-chukagai",
+    "existing": 2,
+    "candidates": 24,
+    "added": 18,
+    "total": 20
+  }
+]

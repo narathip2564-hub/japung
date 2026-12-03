@@ -26,13 +26,24 @@ export default function FeaturedList({ area, language, placeSlug }: { area: Area
     if (!url || !key) return;
     const controller = new AbortController();
     const headers = { apikey: key, Authorization: `Bearer ${key}` };
+    const fetchAll = async <T,>(path: string): Promise<T[]> => {
+      const pageSize = 500;
+      const all: T[] = [];
+      for (let offset = 0; ; offset += pageSize) {
+        const separator = path.includes('?') ? '&' : '?';
+        const response = await fetch(`${url}/rest/v1/${path}${separator}limit=${pageSize}&offset=${offset}`, { headers, signal: controller.signal });
+        if (!response.ok) throw new Error(`Supabase ${response.status}`);
+        const page = await response.json() as T[];
+        all.push(...page);
+        if (page.length < pageSize) return all;
+      }
+    };
+    type PlaceRow = { id: string; area_id: string | null; slug: string; city_slug: string; name_th: string; name_en: string; name_ja: string; description_th: string; description_en: string; description_ja: string; nearest_station: string | null; walk_minutes: number | null; latitude: number; longitude: number; source_url: string; popularity_rank: number };
+    type ImageRow = { place_id: string; position: number; image_url: string; original_url: string; source_url: string; author: string; license: string };
     Promise.all([
-      fetch(`${url}/rest/v1/japung_places?select=id,slug,city_slug,name_th,name_en,name_ja,description_th,description_en,description_ja,nearest_station,walk_minutes,latitude,longitude,source_url,popularity_rank&order=popularity_rank.asc&limit=500`, { headers, signal: controller.signal }),
-      fetch(`${url}/rest/v1/japung_place_images?select=place_id,position,image_url,original_url,source_url,author,license&order=position.asc&limit=2000`, { headers, signal: controller.signal }),
-    ]).then(async ([placesResponse, imagesResponse]) => {
-      if (!placesResponse.ok || !imagesResponse.ok) return;
-      const rows = await placesResponse.json() as Array<{ id: string; slug: string; city_slug: string; name_th: string; name_en: string; name_ja: string; description_th: string; description_en: string; description_ja: string; nearest_station: string; walk_minutes: number; latitude: number; longitude: number; source_url: string; popularity_rank: number }>;
-      const images = await imagesResponse.json() as Array<{ place_id: string; position: number; image_url: string; original_url: string; source_url: string; author: string; license: string }>;
+      fetchAll<PlaceRow>('japung_places?select=id,area_id,slug,city_slug,name_th,name_en,name_ja,description_th,description_en,description_ja,nearest_station,walk_minutes,latitude,longitude,source_url,popularity_rank&order=popularity_rank.asc,slug.asc'),
+      fetchAll<ImageRow>('japung_place_images?select=place_id,position,image_url,original_url,source_url,author,license&order=place_id.asc,position.asc'),
+    ]).then(([rows, images]) => {
       if (!rows.length) return;
       const byPlace = new Map<string, Place['images']>();
       for (const image of images) {
@@ -41,9 +52,9 @@ export default function FeaturedList({ area, language, placeSlug }: { area: Area
         byPlace.set(image.place_id, list);
       }
       const remote = rows.filter(row => byPlace.get(row.id)?.length).map(row => ({
-        slug: row.slug, city: row.city_slug, area: bundledCatalog.find(place => place.slug === row.slug)?.area ?? '', th: row.name_th, en: row.name_en, ja: row.name_ja,
+        slug: row.slug, city: row.city_slug, area: bundledCatalog.find(place => place.slug === row.slug)?.area ?? row.slug.replace(/-q\d+$/, ''), th: row.name_th, en: row.name_en, ja: row.name_ja,
         description_th: row.description_th, description_en: row.description_en, description_ja: row.description_ja,
-        lat: row.latitude, lng: row.longitude, station: row.nearest_station, walk: row.walk_minutes,
+        lat: row.latitude, lng: row.longitude, station: row.nearest_station ?? '', walk: row.walk_minutes ?? 0,
         source: row.source_url, rank: row.popularity_rank, images: byPlace.get(row.id)!,
       }));
       const remoteSlugs = new Set(remote.map(place => place.slug));
@@ -52,7 +63,7 @@ export default function FeaturedList({ area, language, placeSlug }: { area: Area
     return () => controller.abort();
   }, []);
   const cityPlaces = area ? catalog.filter(p => p.city === area.city) : [];
-  const neighborhoodPlaces = area ? cityPlaces.filter(p => area.id === p.area || area.id.endsWith(`-${p.area}`)) : [];
+  const neighborhoodPlaces = area ? cityPlaces.filter(p => area.id === p.area || area.id.endsWith(`-${p.area}`) || p.area.endsWith(`-${area.id}`)) : [];
   const shown = placeSlug ? catalog.filter(p => p.slug === placeSlug) : area ? (neighborhoodPlaces.length ? neighborhoodPlaces : cityPlaces) : catalog.slice(0, 10);
   const selectedImagePlace = catalog.find(p => p.slug === gallery);
   const selectedRoutePlace = catalog.find(p => p.slug === route);

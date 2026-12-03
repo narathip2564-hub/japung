@@ -12,7 +12,7 @@ export default function Home() {
   const { language } = useLanguage();
   const t = (text: string) => translate(language, text);
   const money = (n: number, digits = 2) => n.toLocaleString(locales[language], { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  useEffect(() => { document.title = 'Japung Travel — ' + translate(language, 'เพื่อนเที่ยวญี่ปุ่นของคุณ'); }, [language]);
+  useEffect(() => { document.title = 'jipoon Travel — ' + translate(language, 'เพื่อนเที่ยวญี่ปุ่นของคุณ'); }, [language]);
 
   const [amount, setAmount] = useState('1000');
   const [live, setLive] = useState<Rate | null>(null);
@@ -74,9 +74,9 @@ export default function Home() {
         <aside className="side-column"><section className="quick card"><div className="side-title"><span className="icon-soft"><Wallet size={20}/></span><h2>{t("เทียบราคาแบบไว ๆ")}</h2></div><p className="section-subtitle">{t("เซฟไว้ในใจ เวลาเดินช้อป")}</p><div className="table-head"><span>{t("เยนญี่ปุ่น")} (JPY)</span><span>{t("บาทไทย")} (THB)</span></div><div className="price-table">{amounts.map(n => <button key={n} onClick={() => { setReverse(false); setAmount(String(n)); document.getElementById('converter')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }} aria-label={conversionLabel(language, n)}><span><span className="yen">¥</span> {money(n, 0)}</span><strong>{validRate ? money(n * rate!) : '—'}<span className="baht"> ฿</span></strong></button>)}</div><p className="table-note">{t("แตะจำนวนเงินเพื่อคำนวณได้เลย")}</p></section>
         <div className="ad-grid">{[1, 2].map(n => <section className="ad-box" key={n} aria-label={t("พื้นที่โฆษณา")}><span>{t("พื้นที่โฆษณา")}</span><span className="ad-contact">{t("สนใจลงโฆษณาติดต่อ")}</span><a href="tel:0882288944">088-228-8944</a></section>)}</div></aside>
       </div>
-      <div className="bottom-note"><img src="/logo.svg" width="37" height="35" alt=""/><p>{t("ให้ทุกเยนเป็นความสุขของทริป")} <span>{t("Have a lovely trip! ♡")}</span></p></div>
+      <div className="bottom-note"><img src="/jipoon-logo.svg" width="37" height="35" alt=""/><p>{t("ให้ทุกเยนเป็นความสุขของทริป")} <span>{t("Have a lovely trip! ♡")}</span></p></div>
     </main>
-    <footer><div><span>© {new Date().getFullYear()} Japung Travel</span><span>{t("Made with")} <Heart size={13}/> {t("for your Japan adventures")}</span><a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">{t("ข้อมูลอัตราแลกเปลี่ยน: Frankfurter")}</a></div></footer>
+    <footer><div><span>© {new Date().getFullYear()} jipoon Travel</span><span>{t("Made with")} <Heart size={13}/> {t("for your Japan adventures")}</span><a href="https://frankfurter.dev/" target="_blank" rel="noreferrer">{t("ข้อมูลอัตราแลกเปลี่ยน: Frankfurter")}</a></div></footer>
   </>;
 }
 

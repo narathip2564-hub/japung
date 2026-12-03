@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+  <title>jipoon น้องข้าวปั้นฟูจิ</title>
+  <path d="M20 88 49 24Q60 6 72 24l30 64Q109 104 90 104H31Q12 104 20 88Z" fill="#fff" stroke="#247AC1" stroke-width="5" stroke-linejoin="round"/>
+  <path d="m40 44 10-21q10-16 21 0l10 21-13-5-9 8-9-8Z" fill="#A4DEFF"/>
+  <rect x="46" y="76" width="28" height="28" rx="7" fill="#216897"/>
+  <circle cx="64" cy="82" r="2" fill="#fff"/>
+  <path d="M64 87v8c0 4-2 6-6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M43 61v4m34-4v4" stroke="#215478" stroke-width="5" stroke-linecap="round"/>
+  <path d="M55 67q5 7 10 0" stroke="#215478" stroke-width="3" stroke-linecap="round"/>
+  <ellipse cx="34" cy="70" rx="8" ry="4" fill="#FFB6C5"/>
+  <ellipse cx="86" cy="70" rx="8" ry="4" fill="#FFB6C5"/>
+  <path d="m90 19 5-9 5 9 9 4-9 4-5 9-5-9-9-4Z" fill="#FFD36F"/>
+</svg>

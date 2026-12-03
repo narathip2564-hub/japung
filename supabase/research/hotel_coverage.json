@@ -1,0 +1,327 @@
+[
+  {
+    "area": "sapporo-sapporo",
+    "found": 169,
+    "selected": 12
+  },
+  {
+    "area": "aomori-aomori",
+    "found": 39,
+    "selected": 12
+  },
+  {
+    "area": "morioka-morioka",
+    "found": 27,
+    "selected": 12
+  },
+  {
+    "area": "sendai-sendai",
+    "found": 96,
+    "selected": 12
+  },
+  {
+    "area": "akita-akita",
+    "found": 44,
+    "selected": 12
+  },
+  {
+    "area": "yamagata-yamagata",
+    "found": 30,
+    "selected": 12
+  },
+  {
+    "area": "fukushima-fukushima",
+    "found": 15,
+    "selected": 12
+  },
+  {
+    "area": "mito-mito",
+    "found": 40,
+    "selected": 12
+  },
+  {
+    "area": "utsunomiya-utsunomiya",
+    "found": 33,
+    "selected": 12
+  },
+  {
+    "area": "maebashi-maebashi",
+    "found": 9,
+    "selected": 9
+  },
+  {
+    "area": "saitama-omiya",
+    "found": 21,
+    "selected": 12
+  },
+  {
+    "area": "chiba-chiba",
+    "found": 30,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-tokyo",
+    "found": 505,
+    "selected": 12
+  },
+  {
+    "area": "yokohama-yokohama",
+    "found": 74,
+    "selected": 12
+  },
+  {
+    "area": "niigata-niigata",
+    "found": 57,
+    "selected": 12
+  },
+  {
+    "area": "toyama-toyama",
+    "found": 28,
+    "selected": 12
+  },
+  {
+    "area": "kanazawa-kanazawa",
+    "found": 76,
+    "selected": 12
+  },
+  {
+    "area": "fukui-fukui",
+    "found": 23,
+    "selected": 12
+  },
+  {
+    "area": "nagano-nagano",
+    "found": 39,
+    "selected": 12
+  },
+  {
+    "area": "kofu-kofu",
+    "found": 27,
+    "selected": 12
+  },
+  {
+    "area": "shizuoka-shizuoka",
+    "found": 33,
+    "selected": 12
+  },
+  {
+    "area": "gifu-gifu",
+    "found": 23,
+    "selected": 12
+  },
+  {
+    "area": "nagoya-nagoya",
+    "found": 165,
+    "selected": 12
+  },
+  {
+    "area": "tsu-tsu",
+    "found": 11,
+    "selected": 11
+  },
+  {
+    "area": "otsu-otsu",
+    "found": 15,
+    "selected": 12
+  },
+  {
+    "area": "kyoto-kyoto",
+    "found": 471,
+    "selected": 12
+  },
+  {
+    "area": "osaka-osaka",
+    "found": 365,
+    "selected": 12
+  },
+  {
+    "area": "kobe-sannomiya",
+    "found": 71,
+    "selected": 12
+  },
+  {
+    "area": "nara-nara",
+    "found": 65,
+    "selected": 12
+  },
+  {
+    "area": "wakayama-wakayama",
+    "found": 15,
+    "selected": 12
+  },
+  {
+    "area": "tottori-tottori",
+    "found": 20,
+    "selected": 12
+  },
+  {
+    "area": "matsue-matsue",
+    "found": 41,
+    "selected": 12
+  },
+  {
+    "area": "okayama-okayama",
+    "found": 66,
+    "selected": 12
+  },
+  {
+    "area": "hiroshima-hiroshima",
+    "found": 99,
+    "selected": 12
+  },
+  {
+    "area": "yamaguchi-yamaguchi",
+    "found": 20,
+    "selected": 12
+  },
+  {
+    "area": "tokushima-tokushima",
+    "found": 68,
+    "selected": 12
+  },
+  {
+    "area": "takamatsu-takamatsu",
+    "found": 49,
+    "selected": 12
+  },
+  {
+    "area": "matsuyama-matsuyama",
+    "found": 54,
+    "selected": 12
+  },
+  {
+    "area": "kochi-kochi",
+    "found": 32,
+    "selected": 12
+  },
+  {
+    "area": "fukuoka-hakata",
+    "found": 155,
+    "selected": 12
+  },
+  {
+    "area": "saga-saga",
+    "found": 15,
+    "selected": 12
+  },
+  {
+    "area": "nagasaki-nagasaki",
+    "found": 50,
+    "selected": 12
+  },
+  {
+    "area": "kumamoto-kumamoto",
+    "found": 30,
+    "selected": 12
+  },
+  {
+    "area": "oita-oita",
+    "found": 23,
+    "selected": 12
+  },
+  {
+    "area": "miyazaki-miyazaki",
+    "found": 21,
+    "selected": 12
+  },
+  {
+    "area": "kagoshima-kagoshima-chuo",
+    "found": 65,
+    "selected": 12
+  },
+  {
+    "area": "naha-kencho-mae",
+    "found": 138,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-shibuya",
+    "found": 210,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-shinjuku",
+    "found": 209,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-asakusa",
+    "found": 411,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-ueno",
+    "found": 456,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-ginza",
+    "found": 446,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-akihabara",
+    "found": 548,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-ikebukuro",
+    "found": 141,
+    "selected": 12
+  },
+  {
+    "area": "tokyo-harajuku",
+    "found": 216,
+    "selected": 12
+  },
+  {
+    "area": "osaka-namba",
+    "found": 388,
+    "selected": 12
+  },
+  {
+    "area": "osaka-umeda",
+    "found": 357,
+    "selected": 12
+  },
+  {
+    "area": "osaka-shinsaibashi",
+    "found": 416,
+    "selected": 12
+  },
+  {
+    "area": "osaka-tennoji",
+    "found": 295,
+    "selected": 12
+  },
+  {
+    "area": "kyoto-gion-shijo",
+    "found": 474,
+    "selected": 12
+  },
+  {
+    "area": "kyoto-saga-arashiyama",
+    "found": 27,
+    "selected": 12
+  },
+  {
+    "area": "kyoto-fushimi-inari",
+    "found": 358,
+    "selected": 12
+  },
+  {
+    "area": "fukuoka-tenjin",
+    "found": 161,
+    "selected": 12
+  },
+  {
+    "area": "sapporo-susukino",
+    "found": 165,
+    "selected": 12
+  },
+  {
+    "area": "yokohama-motomachi-chukagai",
+    "found": 73,
+    "selected": 12
+  }
+]

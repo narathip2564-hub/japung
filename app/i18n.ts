@@ -5,7 +5,7 @@ export const translations: Record<string, { en: string; ja: string }> = {
   'สนใจลงโฆษณาติดต่อ': { en: 'Advertise with us:', ja: '広告掲載のお問い合わせ：' },
   'โหลดเรทไม่สำเร็จ ลองอีกครั้ง': { en: 'Could not load the rate. Please try again.', ja: 'レートを取得できませんでした。再試行してください。' },
   'ภาษา': { en: 'Language', ja: '言語' },
-  'Japung Travel หน้าหลัก': { en: 'Japung Travel home', ja: 'Japung Travel ホーム' },
+  'jipoon Travel หน้าหลัก': { en: 'jipoon Travel home', ja: 'jipoon Travel ホーム' },
   'แปลงสกุลเงิน': { en: 'Currency converter', ja: '通貨換算' },
   'เพื่อนตัวเล็ก ในทริปใหญ่ของคุณ': { en: 'Your little buddy for big adventures', ja: '大きな旅の、小さな相棒' },
   'YOUR LITTLE JAPAN BUDDY': { en: 'YOUR LITTLE JAPAN BUDDY', ja: 'あなたの日本旅行の小さな相棒' },
