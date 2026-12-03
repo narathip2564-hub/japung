@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test('installation guide opens with iOS selected and switches to Android', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'วิธีติดตั้ง' }).click();
+  await page.getByRole('button', { name: 'ติดตั้งแอพ' }).click();
   const dialog = page.getByRole('dialog');
   await expect(dialog).toBeVisible();
   await expect(dialog.getByRole('tab', { name: 'iOS · iPhone / iPad' })).toHaveAttribute('aria-selected', 'true');
@@ -18,7 +18,7 @@ for (const width of [375, 768, 1024]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
     await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(4);
-    await page.getByRole('button', { name: 'วิธีติดตั้ง' }).click();
+    await page.getByRole('button', { name: 'ติดตั้งแอพ' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, dialog: document.querySelector('.install-guide-dialog')!.getBoundingClientRect() }));
     expect(sizes.page).toBeLessThanOrEqual(width);
