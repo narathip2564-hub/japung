@@ -1,5 +1,17 @@
 # Japung Travel place data
 
+## Sharing page
+
+To enable the “มาแชร์กัน” page for all visitors, run
+`migrations/20261203_jipoon_share_posts.sql` once in the Supabase SQL Editor.
+It creates the `jipoon_share_posts` table and the public `jipoon-share` image
+bucket. The page uses the existing `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` settings. Posts accept 1–10 JPG, PNG,
+or WebP images (maximum 5 MB each) and appear newest first, 10 per page.
+
+This migration allows anonymous visitors to publish and upload images. Review
+the feed and storage usage regularly if the site is publicly accessible.
+
 The existing schema and 140-place seed are already included in `japung_travel_all.sql`.
 For a database that already has those 140 places, run **only** the five
 `seeds/20261203_japung_nearby_places_part_01.sql` through `_05.sql` files in

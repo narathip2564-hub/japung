@@ -17,7 +17,7 @@ for (const width of [375, 768, 1024]) {
   test(`header and guide fit ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto('/');
-    await expect(page.getByRole('navigation').getByRole('link')).toHaveCount(4);
+    await expect(page.locator('.main-nav .nav-link:visible')).toHaveCount(width <= 700 ? 4 : 5);
     await page.getByRole('button', { name: 'ติดตั้งแอพ' }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     const sizes = await page.evaluate(() => ({ page: document.documentElement.scrollWidth, dialog: document.querySelector('.install-guide-dialog')!.getBoundingClientRect() }));
