@@ -1,0 +1,16 @@
+{
+  "name": "jipoon Travel",
+  "short_name": "jipoon",
+  "description": "วางแผนเที่ยวญี่ปุ่น ค้นหาสถานที่ ที่พัก และแปลงสกุลเงิน",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6fbff",
+  "theme_color": "#e7f6ff",
+  "icons": [
+    { "src": "/app-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

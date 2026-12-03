@@ -13,10 +13,30 @@ test('builds a two day trip with a place and hotel and exports PNG', async ({ pa
   await expect(page.locator('.trip-day').nth(1).locator('.trip-planned-card')).toHaveCount(1);
   await page.getByRole('button', { name: 'สร้างภาพทริป' }).click();
   await expect(page.getByRole('dialog', { name: 'ภาพทริปของคุณ' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'ดาวน์โหลด PNG' })).toHaveAttribute('download', 'jipoon-trip.png');
+  const poster = page.getByRole('dialog', { name: 'ภาพทริปของคุณ' });
+  const box = await poster.boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(Math.abs(box!.x + box!.width / 2 - viewport.width / 2)).toBeLessThan(3);
+  expect(Math.abs(box!.y + box!.height / 2 - viewport.height / 2)).toBeLessThan(3);
+  await expect(poster.locator('img')).toHaveJSProperty('naturalWidth', 2480);
+  await expect(poster.locator('img')).toHaveJSProperty('naturalHeight', 3508);
+  await expect(page.getByRole('link', { name: 'ดาวน์โหลดภาพ A4' })).toHaveAttribute('download', 'jipoon-trip-01.png');
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('link', { name: 'ดาวน์โหลด PNG' }).click();
-  expect((await downloadPromise).suggestedFilename()).toBe('jipoon-trip.png');
+  await page.getByRole('link', { name: 'ดาวน์โหลดภาพ A4' }).click();
+  expect((await downloadPromise).suggestedFilename()).toBe('jipoon-trip-01.png');
+});
+
+test('shows a moving generation state and paginates a long trip into A4 images', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto('/trip');
+  for (let index=0; index<7; index++) await page.getByRole('button', { name: /^เพิ่ม / }).first().click();
+  await page.getByRole('button', { name: 'สร้างภาพทริป' }).click();
+  await expect(page.getByRole('status')).toBeVisible();
+  await expect(page.getByRole('dialog', { name: 'ภาพทริปของคุณ' })).toBeVisible({ timeout: 45000 });
+  await expect(page.getByRole('dialog').getByText('1 / 2', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Next page' }).click();
+  await expect(page.getByRole('dialog').locator('img')).toHaveJSProperty('naturalHeight', 3508);
+  await expect(page.getByRole('link', { name: 'ดาวน์โหลดภาพ A4' })).toHaveAttribute('download', 'jipoon-trip-02.png');
 });
 
 test('trip planner fits a narrow screen', async ({ page }) => {
@@ -28,6 +48,46 @@ test('trip planner fits a narrow screen', async ({ page }) => {
 
 test('catalog card can be dragged into a day slot', async ({ page }) => {
   await page.goto('/trip');
-  await page.locator('.trip-library-card').first().dragTo(page.locator('.trip-day').first().locator('.trip-slot').nth(1));
+  await expect(page.locator('.trip-library-card').first().locator('img')).toHaveAttribute('src', /^https:\/\//);
+  await page.locator('.trip-library-card').first().dragTo(page.locator('.trip-day').first().locator('.trip-slot').nth(1).locator('.trip-cell'));
   await expect(page.locator('.trip-day').first().locator('.trip-slot').nth(1).locator('.trip-planned-card')).toHaveCount(1);
+});
+
+test('keeps a left-aligned drop hint after the first place and accepts another place', async ({ page }) => {
+  await page.goto('/trip');
+  const morning = page.locator('.trip-day').first().locator('.trip-slot').first();
+  await page.locator('.trip-library-card').first().dragTo(morning.locator('.trip-cell'));
+  await expect(morning.locator('.trip-cell')).toHaveCount(1);
+  await expect(morning.getByRole('button', { name: 'ลากรายการมาวาง หรือเลือกสถานที่จากด้านซ้าย' })).toBeVisible();
+  await expect(morning.locator('.trip-cell').first().locator('.trip-planned-card')).toHaveCount(1);
+  await page.locator('.trip-library-card').nth(1).dragTo(morning.getByRole('button', { name: 'ลากรายการมาวาง หรือเลือกสถานที่จากด้านซ้าย' }));
+  await expect(morning.locator('.trip-planned-card')).toHaveCount(2);
+  await expect(morning.locator('.trip-add-cell')).toHaveCount(0);
+  await expect(morning.locator('.trip-delete-cell')).toHaveCount(0);
+});
+
+test('shows estimated travel between stops and saves the selected transport', async ({ page }) => {
+  await page.goto('/trip');
+  await page.getByRole('button', { name: /^เพิ่ม / }).first().click();
+  await page.getByRole('button', { name: /^เพิ่ม / }).nth(1).click();
+  const travel = page.locator('.trip-travel').first();
+  await expect(travel).toBeVisible();
+  await expect(travel.locator('.trip-travel-estimate')).toContainText(/ประมาณ \d+ นาที/);
+  const closedHeight = (await travel.boundingBox())!.height;
+  await travel.locator('.trip-mode-menu summary').click();
+  expect((await travel.boundingBox())!.height).toBe(closedHeight);
+  await expect(travel.locator('.trip-mode-menu .trip-choice-options svg')).toHaveCount(3);
+  await travel.locator('.trip-mode-menu').getByRole('button', { name: 'แท็กซี่' }).click();
+  await expect(travel.locator('.trip-travel-estimate')).toContainText(/ประมาณ \d+ นาที/);
+  await page.reload();
+  await expect(page.locator('.trip-travel').first().locator('.trip-mode-menu summary')).toContainText('แท็กซี่');
+  await page.locator('.trip-travel').first().locator('.trip-mode-menu summary').click();
+  await page.locator('.trip-travel').first().locator('.trip-mode-menu').getByRole('button', { name: 'รถไฟ' }).click();
+  await page.locator('.trip-travel').first().locator('.trip-line-menu summary').click();
+  expect((await page.locator('.trip-travel').first().boundingBox())!.height).toBe(closedHeight);
+  await expect(page.locator('.trip-line-menu .trip-choice-options img').first()).toBeVisible();
+  await page.locator('.trip-travel').first().locator('.trip-line-menu').getByRole('button', { name: /JR Yamanote Line/ }).last().click();
+  await page.reload();
+  await expect(page.locator('.trip-travel').first().locator('.trip-line-menu summary')).toContainText('JR Yamanote Line');
+  await expect(page.locator('.trip-travel').first().locator('input')).toHaveCount(0);
 });
