@@ -86,6 +86,20 @@ test('trip planner fits a narrow screen', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
 
+test('start date stays inside the settings card on mobile widths', async ({ page }) => {
+  for (const width of [320, 375, 430, 600]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/trip');
+    const bounds = await page.evaluate(() => {
+      const card = document.querySelector('.trip-settings')!.getBoundingClientRect();
+      const date = document.querySelector('.trip-settings input[type="date"]')!.getBoundingClientRect();
+      return { cardLeft: card.left, cardRight: card.right, dateLeft: date.left, dateRight: date.right };
+    });
+    expect(bounds.dateLeft).toBeGreaterThan(bounds.cardLeft);
+    expect(bounds.dateRight).toBeLessThan(bounds.cardRight);
+  }
+});
+
 test('catalog card can be dragged into a day slot', async ({ page }) => {
   await page.goto('/trip');
   await expect(page.locator('.trip-library-card').first().locator('img')).toHaveAttribute('src', /^https:\/\//);
