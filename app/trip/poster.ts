@@ -14,10 +14,19 @@ function write(ctx:CanvasRenderingContext2D,value:string,x:number,y:number,size:
 function fit(ctx:CanvasRenderingContext2D,value:string,maxWidth:number){let output=value;while(output.length>1&&ctx.measureText(output).width>maxWidth)output=output.slice(0,-2);return output===value?value:`${output.trim()}…`;}
 function background(ctx:CanvasRenderingContext2D,page:number){
   const gradient=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);gradient.addColorStop(0,'#fff9ee');gradient.addColorStop(.55,'#f5fbff');gradient.addColorStop(1,'#fff2f2');ctx.fillStyle=gradient;ctx.fillRect(0,0,WIDTH,HEIGHT);
-  circle(ctx,2220,175,235,'#ffd9d9');circle(ctx,170,3160,180,'#e8f4f5');
-  ctx.fillStyle='#dbeef3';ctx.beginPath();ctx.moveTo(1650,390);ctx.lineTo(2040,70);ctx.lineTo(2410,390);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(1950,146);ctx.lineTo(2040,70);ctx.lineTo(2125,146);ctx.fill();
-  for(let index=0;index<24;index++){const x=(index*491+77)%WIDTH,y=(index*829+470)%HEIGHT;circle(ctx,x,y,6+index%3,'#efc8d4');circle(ctx,x+13,y-8,4,'#efc8d4');}
-  ctx.strokeStyle='#e7d4c6';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(130,HEIGHT-170);for(let x=130;x<WIDTH-120;x+=80)ctx.quadraticCurveTo(x+40,HEIGHT-215+(page%2)*7,x+80,HEIGHT-170);ctx.stroke();
+  // Soft layered landscape, kept behind the itinerary cards.
+  circle(ctx,1960,620,320,'#f8d7cd');
+  const mountain=(points:number[][],color:string)=>{ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(points[0][0],points[0][1]);for(const [x,y] of points.slice(1))ctx.lineTo(x,y);ctx.closePath();ctx.fill();};
+  mountain([[0,1860],[260,1530],[540,1650],[930,1270],[1280,1550],[1650,1240],[2080,1510],[2480,1180],[2480,HEIGHT],[0,HEIGHT]],'#dcebf0');
+  mountain([[450,2460],[1560,870],[1830,860],[2480,2170],[2480,HEIGHT],[450,HEIGHT]],'#b9d5e1');
+  mountain([[1280,1280],[1560,870],[1830,860],[2050,1300],[1880,1210],[1760,1350],[1640,1200],[1490,1320]],'#fffaf2');
+  ctx.fillStyle='#cfdfd9';ctx.beginPath();ctx.moveTo(0,2780);ctx.bezierCurveTo(500,2300,800,2800,1250,2620);ctx.bezierCurveTo(1800,2380,2200,2720,2480,2480);ctx.lineTo(WIDTH,HEIGHT);ctx.lineTo(0,HEIGHT);ctx.fill();
+  ctx.fillStyle='#d9ebee';ctx.beginPath();ctx.moveTo(0,3100);ctx.bezierCurveTo(700,2870,1400,3290,2480,2890);ctx.lineTo(WIDTH,HEIGHT);ctx.lineTo(0,HEIGHT);ctx.fill();
+  for(let i=0;i<7;i++){ctx.strokeStyle='#ffffff70';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(120+i*80,3150+i*30);ctx.bezierCurveTo(600,3100+i*30,1400,3250+i*25,2340-i*90,3110+i*35);ctx.stroke();}
+  // Mist keeps the route and labels legible.
+  const mist=ctx.createLinearGradient(0,400,0,3100);mist.addColorStop(0,'#fffaf0aa');mist.addColorStop(.5,'#fffdf5bb');mist.addColorStop(1,'#fffdf540');ctx.fillStyle=mist;ctx.fillRect(0,400,WIDTH,2700);
+  for(const side of [0,1]){ctx.save();ctx.translate(side?WIDTH:0,side?500:160);ctx.scale(side?-1:1,1);ctx.strokeStyle='#b6a39b';ctx.lineWidth=13;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-20,320);ctx.bezierCurveTo(130,220,210,90,390,30);ctx.stroke();for(let i=0;i<18;i++){const x=30+(i*83)%370,y=30+(i*59)%240;for(let petal=0;petal<5;petal++){const a=petal*Math.PI*2/5;circle(ctx,x+Math.cos(a)*17,y+Math.sin(a)*17,17,i%2?'#f6d4de':'#fbe6e9');}circle(ctx,x,y,6,'#e5b292')}ctx.restore();}
+
 }
 function drawMode(ctx:CanvasRenderingContext2D,mode:PosterTravel['mode'],x:number,y:number){
   ctx.save();ctx.translate(x,y);ctx.strokeStyle='#3b879b';ctx.lineWidth=7;ctx.lineJoin='round';
